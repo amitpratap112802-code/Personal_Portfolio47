@@ -1,474 +1,300 @@
-# 🚀 Amit Pratap Singh — Personal Portfolio
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Portfolio-Futuristic-06B6D4?style=for-the-badge&logo=googlechrome&logoColor=white" />
-  <img src="https://img.shields.io/badge/HTML5-Modern-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/TailwindCSS-Responsive-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-Interactive-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-</p>
-
-<p align="center">
-  <strong>Full Stack Developer • Database Administrator • Creative Technologist</strong>
-</p>
-
-<p align="center">
-  A modern, interactive portfolio designed to showcase development skills,
-  projects, certifications, technical interests, and professional contact information.
-</p>
-
----
-
-## ✨ Overview
-
-This repository contains the personal portfolio website of **Amit Pratap Singh**, an aspiring Full Stack Developer and Database Administrator focused on building polished digital experiences, efficient data systems, and modern web interfaces.
-
-The portfolio combines a **premium dark UI**, cyan/purple gradients, responsive layouts, animated backgrounds, interactive profile effects, project showcases, certifications, and a functional contact form.
-
-The website is designed around three major areas:
-
-* 💻 Modern Frontend Development
-* 🗄️ Database & Data Systems
-* ☁️ Cloud & AI-powered Workflows
-
----
-
-## 🎨 Design Philosophy
-
-The interface follows a futuristic, cinematic visual direction:
-
-* 🌌 Dark space-inspired background
-* ⚡ Cyan → Purple gradient accents
-* ✨ Animated particle environment
-* 🧊 Glassmorphism-inspired cards
-* 🎯 Interactive hover effects
-* 🌀 3D profile-card interaction
-* 📱 Fully responsive layouts
-* ♿ Reduced-motion support
-* 🎞️ Smooth scroll and section transitions
-
-The visual system uses layered radial gradients, animated glows, translucent cards, and responsive typography to create a premium developer-portfolio experience.
-
----
-
-## 🧩 Main Features
-
-### 🏠 Hero Section
-
-The landing section introduces Amit as a:
-
-> **Full Stack Developer & Database Administrator**
-
-It includes:
-
-* Professional introduction
-* Availability indicator
-* Core focus areas
-* Project CTA
-* Contact CTA
-* Social links
-* Interactive profile area
-
-The source implements dedicated hero styling, animated glows, gradient typography, and responsive behavior.
-
----
-
-### 👤 About Section
-
-The About section presents the development philosophy and professional direction.
-
-**Education**
-
-> Bachelor of Computer Applications (BCA)
-
-**Experience / Focus**
-
-* Full Stack Development
-* Database Design
-* Cloud Basics
-* AI workflows
-* Modern Web Development
-* Data Systems
-
-The portfolio describes the goal as balancing design, reliability, usability, and practical system architecture.
-
----
-
-### 🛠️ Technical Skills
-
-The portfolio highlights:
-
-| Technology / Area | Focus                |
-| ----------------- | -------------------- |
-| 🐍 Python         | Programming          |
-| 🗄️ SQL           | Database Development |
-| 🌐 HTML/CSS       | Frontend             |
-| ⚡ JavaScript      | Interactivity        |
-| 🐙 Git/GitHub     | Version Control      |
-| 💻 VS Code        | Development          |
-| ☁️ AWS/GCP        | Cloud                |
-| 🐳 Docker         | Containers           |
-| 📝 WordPress      | Web Development      |
-| 📊 Power BI       | Data Visualization   |
-
-The source currently represents Python, SQL, HTML/CSS, and JavaScript with skill-progress indicators and lists Git/GitHub, VS Code, AWS/GCP, Docker, WordPress, and Power BI as tooling/platforms.
-
----
-
-## 🚀 Featured Projects
-
-### 01 — Awwwards Frontend Clone
-
-A responsive frontend recreation focused on:
-
-* Visual hierarchy
-* Motion
-* Premium presentation
-* Responsive UI
-
-**Technologies**
-
-`HTML/CSS` `JavaScript`
-
----
-
-### 02 — WordPress Solutions
-
-Websites developed with an emphasis on:
-
-* Custom themes
-* Performance awareness
-* Content experience
-
-**Technologies**
-
-`WordPress` `PHP`
-
----
-
-### 03 — Database Management Systems
-
-Database-focused work covering:
-
-* Data organization
-* Advanced queries
-* Database structure
-* Maintainability
-
-**Technologies**
-
-`SQL` `MySQL`
-
----
-
-### 04 — Cloud Computing Basics
-
-Exploration of:
-
-* Scalable deployment
-* Cloud services
-* Service-based architecture
-
-**Technologies**
-
-`AWS` `GCP`
-
-These four projects are represented directly in the portfolio's Featured Projects section.
-
----
-
-## 🏆 Certifications
-
-The portfolio includes a dedicated certification section containing credentials and learning achievements including:
-
-* ☁️ AWS Network Connectivity
-* 🤖 Prompt Master Certificate
-* 🤝 Tech Mahindra Foundation / GIZ DeveloPPP ASCENT
-* 🎓 Coursera Certificate
-* 🗄️ MongoDB Overview: Core Concepts and Architecture
-* ✍️ Microsoft Copilot: The Art of Prompt Writing
-
-The certification cards include direct certificate documents or verification links where available.
-
----
-
-## ⚡ Interactive Experience
-
-The portfolio is more than a static HTML page.
-
-### Animated Background
-
-The website includes an animated canvas background with:
-
-* Dynamic particles
-* Gradient lighting
-* Motion effects
-* Device-pixel-ratio handling
-* Lightweight 2D fallback rendering
-
-### Three.js Enhancement
-
-The website can dynamically load **Three.js** and switch from the 2D particle renderer to a shader-based WebGL background.
-
-The implementation loads Three.js from a CDN and creates a WebGL shader scene for the animated background.
-
-### Interactive Profile
-
-The profile card includes:
-
-* 3D tilt
-* Cursor-following spotlight
-* Touch fallback
-* Animated profile ring
-* Reduced-motion handling
-
-The implementation also respects the user's `prefers-reduced-motion` preference.
-
----
-
-## 📱 Responsive Design
-
-The website is optimized for:
-
-* 🖥️ Desktop
-* 💻 Laptop
-* 📱 Mobile
-* 📲 Tablet
-
-Responsive behavior includes:
-
-* Mobile navigation
-* Flexible hero layout
-* Responsive typography
-* Adaptive cards
-* Mobile-friendly buttons
-* Touch interaction
-* Reduced animation on smaller screens
-
-The source includes dedicated breakpoints for 768px and 480px layouts.
-
----
-
-## 📬 Contact System
-
-The portfolio includes a contact form containing:
-
-* Name
-* Email
-* Subject
-* Message
-
-The form sends submissions through **FormSubmit** using an asynchronous JavaScript request and provides success/error feedback to the visitor.
-
----
-
-## 🧰 Tech Stack
-
-```text
-Frontend
-├── HTML5
-├── CSS3
-├── Tailwind CSS
-├── JavaScript
-└── Font Awesome
-
-Interactive / Visual
-├── HTML Canvas
-├── WebGL
-├── Three.js
-├── GLSL Shader
-├── CSS Animations
-└── 3D Transformations
-
-Development
-├── Git
-├── GitHub
-└── VS Code
-
-Cloud / Data
-├── SQL
-├── MySQL
-├── AWS
-├── GCP
-├── Docker
-└── Power BI
-
-CMS
-└── WordPress
-```
-
----
-
-## 📂 Project Structure
-
-A typical repository structure can be organized as:
-
-```text
-portfolio/
-│
-├── index.html
-├── README.md
-│
-├── assets/
-│   └── profile-image.png
-│
-├── certificates/
-│   ├── AWS NETWORK CONNECTIVITY.pdf
-│   ├── NaukriCampus_Prompt_Master_Certificate.pdf
-│   └── ...
-│
-└── ...
-```
-
-> Keep certificate filenames and asset paths consistent with the references used in `index.html`.
-
----
-
-## ▶️ Run Locally
-
-Because this is a frontend-focused project, you can run it without a backend framework.
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-```
-
-### 2. Open the project
-
-```bash
-cd YOUR-REPOSITORY
-```
-
-### 3. Start a local server
-
-Using VS Code:
-
-```text
-Install Live Server
-→ Right click index.html
-→ Open with Live Server
-```
-
-Or simply open:
-
-```text
-index.html
-```
-
-in a modern browser.
-
----
-
-## 🌐 Deployment
-
-The portfolio can be deployed using platforms such as:
-
-* GitHub Pages
-* Vercel
-* Netlify
-* Cloudflare Pages
-
-For a static portfolio, GitHub Pages is a simple deployment option.
-
----
-
-## 📊 Portfolio Highlights
-
+AMIT PRATAP SINGH
+<div align="center"> <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:06B6D4,100:7C3AED&height=220&section=header&text=AMIT%20PRATAP%20SINGH&fontSize=42&fontColor=FFFFFF&fontAlignY=35&desc=AI%20Prompt%20Engineer%20%E2%80%A2%20AI-Assisted%20Frontend%20Developer%20%E2%80%A2%20Creative%20Technologist&descAlignY=58&descSize=16&animation=fadeIn" width="100%"/> <a href="https://github.com/YOUR_GITHUB_USERNAME"> <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=3000&pause=900&color=06B6D4&center=true&vCenter=true&width=850&lines=Building+with+AI+%2B+Code+%2B+Creativity;Prompt+Engineering+%E2%80%A2+AI-Assisted+Development;Modern+Frontend+%E2%80%A2+Creative+Technology;Turning+Ideas+into+Digital+Experiences" alt="Typing SVG"/> </a> <br/> <a href="https://github.com/YOUR_GITHUB_USERNAME"> <img src="https://img.shields.io/github/followers/YOUR_GITHUB_USERNAME?style=for-the-badge&logo=github&label=Followers&color=06B6D4" /> </a> <a href="https://github.com/YOUR_GITHUB_USERNAME?tab=repositories"> <img src="https://img.shields.io/github/stars/YOUR_GITHUB_USERNAME?style=for-the-badge&logo=github&label=Stars&color=7C3AED" /> </a> <img src="https://komarev.com/ghpvc/?username=YOUR_GITHUB_USERNAME&style=for-the-badge&color=06B6D4&label=PROFILE+VIEWS" /> </div>
+👋 About Me
+
+I'm Amit Pratap Singh, an aspiring AI Prompt Engineer, AI-Assisted Frontend Developer, and Creative Technologist focused on combining AI, modern web technologies, and creative thinking to build meaningful digital experiences.
+
+My interests span:
+
+Artificial Intelligence & Prompt Engineering
+AI-assisted software development
+Modern frontend development
+Interactive and creative web experiences
+Database systems
+Cloud technologies
+Continuous technical learning
+
+Building intelligent workflows and modern digital experiences with AI, code, and creativity.
+
+🤖 AI-Assisted Development
+
+AI is an important part of my development workflow — helping me move faster from an initial idea to a working, refined product.
+
+┌──────────┐
+│   IDEA   │
+└────┬─────┘
+     ↓
+┌──────────┐
+│  PROMPT  │
+└────┬─────┘
+     ↓
+┌──────────┐
+│ GENERATE │
+└────┬─────┘
+     ↓
+┌────────────┐
+│ UNDERSTAND │
+└─────┬──────┘
+      ↓
+┌──────────┐
+│   TEST   │
+└────┬─────┘
+     ↓
+┌──────────┐
+│  DEBUG   │
+└────┬─────┘
+     ↓
+┌──────────┐
+│  REFINE  │
+└────┬─────┘
+     ↓
+┌──────────┐
+│   SHIP   │
+└──────────┘
+
+AI is used for:
+
+💡 Ideation and exploration
+✍️ Prompt engineering
+🎨 UI/UX experimentation
+💻 Code generation and refinement
+🔍 Research and learning
+🐛 Debugging
+⚡ Rapid prototyping
+🧪 Testing and iteration
+
+AI is a development accelerator and learning tool — understanding, testing, refining, and making engineering decisions remain essential parts of the process.
+
+🎯 Core Focus
+<table> <tr> <td align="center" width="33%">
+🤖 AI
+
+Artificial Intelligence
+Generative AI
+AI Workflows
+Prompt Engineering
+
+</td> <td align="center" width="33%">
+💻 Frontend
+
+Modern Web Development
+Responsive UI
+Interactive Experiences
+Creative Interfaces
+
+</td> <td align="center" width="33%">
+🧠 Creative Tech
+
+3D Web
+Motion & Interaction
+Visual Experiments
+Digital Experiences
+
+</td> </tr> <tr> <td align="center">
+🗄️ Data
+
+SQL
+MySQL
+Database Systems
+Data Organization
+
+</td> <td align="center">
+☁️ Cloud
+
+AWS
+Google Cloud
+Docker
+Cloud Fundamentals
+
+</td> <td align="center">
+🚀 Development
+
+Git
+GitHub
+VS Code
+AI-Assisted Workflows
+
+</td> </tr> </table>
+⚡ Tech Stack
 <div align="center">
+Frontend & Languages
+<img src="https://skillicons.dev/icons?i=html,css,js,tailwind,python" />
+Databases, Cloud & Infrastructure
+<img src="https://skillicons.dev/icons?i=mysql,aws,gcp,docker" />
+Development & Creative Web
+<img src="https://skillicons.dev/icons?i=git,github,vscode,threejs,wordpress" />
 
-| Metric                | Highlight |
-| --------------------- | --------: |
-| 🚀 Projects Completed |    **5+** |
-| 🧠 Skills Explored    |    **8+** |
-| 🏆 Certifications     |    **4+** |
-| 📈 Growth Mindset     |  **100%** |
+<br/><br/>
 
+<img src="https://img.shields.io/badge/SQL-Database-4479A1?style=flat-square&logo=mysql&logoColor=white" /> <img src="https://img.shields.io/badge/WebGL-Interactive-990000?style=flat-square&logo=webgl&logoColor=white" /> <img src="https://img.shields.io/badge/Canvas-Graphics-E34F26?style=flat-square&logo=html5&logoColor=white" /> </div>
+🚀 Featured Work
+🌐 Personal Portfolio
+
+A futuristic personal portfolio designed to showcase my professional profile, technical skills, projects, certifications, and development journey.
+
+Highlights
+
+Futuristic dark interface
+Responsive design
+Animated visual environment
+Interactive profile experience
+Project and certification showcase
+Contact functionality
+
+Technology
+
+HTML CSS JavaScript Tailwind CSS Canvas WebGL Three.js
+
+🎨 Awwwards-Style Frontend Work
+
+Frontend experimentation inspired by modern premium web experiences.
+
+Focus
+
+Visual hierarchy
+Responsive layouts
+Motion
+Interactive components
+Modern UI patterns
+
+Technology
+
+HTML CSS JavaScript
+
+🌐 WordPress Solutions
+
+Exploration of practical website development using WordPress and web technologies.
+
+Focus
+
+Website structure
+Content experiences
+Customization
+Practical web development
+
+Technology
+
+WordPress PHP
+
+🗄️ Database Management Systems
+
+Database-focused work exploring structured data, SQL queries, organization, and maintainability.
+
+Focus
+
+Database structure
+SQL
+MySQL
+Data organization
+Query development
+
+Technology
+
+SQL MySQL
+
+☁️ Cloud Computing
+
+Exploration of cloud computing concepts and service-based architecture.
+
+Focus
+
+Cloud fundamentals
+Scalable deployment concepts
+Cloud services
+Infrastructure awareness
+
+Technology
+
+AWS Google Cloud
+
+🧪 Modern Frontend Experiments
+
+Continuous experimentation with modern browser capabilities and creative frontend techniques.
+
+Exploring
+
+Three.js WebGL Canvas CSS Animation JavaScript Interactive UI
+
+✨ Portfolio Capabilities
+Capability	Description
+🌌 Animated Background	Dynamic visual environment using browser rendering
+🌀 3D Interaction	Interactive profile-card transformations
+⚡ WebGL	GPU-accelerated visual experimentation
+🎨 Three.js	3D and shader-based web experiences
+📱 Responsive UI	Desktop, tablet, and mobile layouts
+♿ Reduced Motion	Motion-aware experience for accessibility
+🏆 Certifications	Dedicated learning and credential showcase
+🚀 Projects	Structured project presentation
+📬 Contact Form	Direct communication interface
+🏆 Certifications & Learning
+
+Selected certifications and learning achievements include:
+
+☁️ AWS Network Connectivity
+🤖 Prompt Master Certificate
+🎓 Coursera Certificate
+🗄️ MongoDB Overview: Core Concepts and Architecture
+✍️ Microsoft Copilot: The Art of Prompt Writing
+📊 GitHub Analytics
+<div align="center"> <a href="https://github.com/YOUR_GITHUB_USERNAME"> <img height="180" src="https://github-readme-stats.vercel.app/api?username=YOUR_GITHUB_USERNAME&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true" /> </a> <a href="https://github.com/YOUR_GITHUB_USERNAME"> <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_GITHUB_USERNAME&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" /> </a> </div>
+🔥 Contribution Streak
+<div align="center"> <a href="https://github.com/YOUR_GITHUB_USERNAME"> <img src="https://streak-stats.demolab.com/?user=YOUR_GITHUB_USERNAME&theme=tokyonight&hide_border=true&background=0D1117&ring=06B6D4&fire=7C3AED&currStreakLabel=06B6D4" /> </a> </div>
+📈 Contribution Activity
+<div align="center"> <a href="https://github.com/YOUR_GITHUB_USERNAME"> <img src="https://github-readme-activity-graph.vercel.app/graph?username=YOUR_GITHUB_USERNAME&bg_color=0D1117&color=06B6D4&line=7C3AED&point=FFFFFF&area=true&hide_border=true" width="95%" /> </a> </div>
+🐍 Contribution Snake
+<div align="center"> <!-- This animation requires a GitHub Actions workflow that generates: output/github-contribution-grid-snake-dark.svg If the workflow has not been configured yet, this image will not appear. --> <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_GITHUB_USERNAME/output/github-contribution-grid-snake-dark.svg" alt="GitHub Contribution Snake" /> </div>
+🧭 Current Learning Path
+<div align="center">
+🤖 AI & Prompt Engineering
+              ↓
+      ⚡ AI-Assisted Development
+              ↓
+      💻 Modern Frontend
+              ↓
+       🌐 Three.js / WebGL
+              ↓
+        ☁️ Cloud Technologies
+              ↓
+        🗄️ Database Systems
+              ↓
+       🎨 Creative Technology
+              ↓
+        🚀 Real-World Products
+</div>
+🌱 Currently Exploring
+🤖 Generative AI
+✍️ Advanced Prompt Engineering
+💻 AI-Assisted Web Development
+🎨 Creative Frontend Design
+🌐 Three.js & WebGL
+☁️ Cloud Computing
+🗄️ Database Systems
+🚀 Modern Developer Tools
+🧠 Development Philosophy
+<div align="center">
+Learn → Experiment → Build → Break → Understand → Improve → Ship
 </div>
 
-These headline metrics are displayed directly in the portfolio's statistics section.
+I believe meaningful technical growth comes from building, experimenting, making mistakes, understanding why something works, and continuously improving the result.
 
----
+Every project is an opportunity to learn something new and turn that knowledge into something practical.
 
-## 🎯 Current Focus
+🎯 Current Goals
+ Build AI-powered applications
+ Strengthen modern frontend engineering
+ Explore advanced AI workflows
+ Improve cloud architecture skills
+ Develop stronger database architecture knowledge
+ Build advanced interactive web experiences
+ Contribute to open-source projects
+ Build production-quality real-world products
+📬 Connect With Me
+<div align="center"> <a href="https://github.com/YOUR_GITHUB_USERNAME"> <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /> </a> <a href="https://www.linkedin.com/in/amit-pratap-singh47"> <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /> </a> <a href="mailto:amitpratap112802@gmail.com"> <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /> </a> </div>
+<div align="center">
+⚡ Build with AI.
+🧠 Think beyond prompts.
+💻 Create with technology.
+🚀 Keep learning.
+<br/> <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,50:06B6D4,100:0F172A&height=120&section=footer" width="100%"/> </div>
 
-I'm currently focused on developing stronger capabilities in:
 
-```text
-AI Workflows
-      ↓
-Modern Frontend Development
-      ↓
-Database Systems
-      ↓
-Cloud Technologies
-      ↓
-Creative Digital Experiences
-```
-
----
-
-## 🔮 Future Improvements
-
-Planned directions for the portfolio may include:
-
-* [ ] Add live project demonstrations
-* [ ] Add GitHub repository statistics
-* [ ] Add GitHub contribution graph
-* [ ] Add project filtering
-* [ ] Add dedicated case-study pages
-* [ ] Improve accessibility auditing
-* [ ] Add SEO metadata
-* [ ] Add Open Graph social previews
-* [ ] Add performance optimization
-* [ ] Add more AI-powered interactions
-
----
-
-## 🤝 Connect With Me
-
-### 📧 Email
-
-**[amitpratap112802@gmail.com](mailto:amitpratap112802@gmail.com)**
-
-### 💼 LinkedIn
-
-**Amit Pratap Singh**
-
-https://www.linkedin.com/in/amit-pratap-singh47
-
-The same contact information is included in the portfolio's Contact section.
-
----
-
-## ⭐ Support
-
-If you find this portfolio useful or interesting:
-
-```text
-⭐ Star the repository
-🍴 Fork the project
-💡 Share feedback
-🤝 Connect with me
-```
-
----
-
-## 📄 License
-
-This project is a personal portfolio website created by **Amit Pratap Singh**.
-
-All personal content, profile assets, certificates, and original project materials belong to their respective owners.
-
----
-
-<p align="center">
-
-### 💻 Built with curiosity.
-
-### ⚡ Designed with intention.
-
-### 🚀 Driven by continuous learning.
-
-**© Amit Pratap Singh**
-
-</p>
