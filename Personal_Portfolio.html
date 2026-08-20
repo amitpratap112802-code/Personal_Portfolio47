@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amit Pratap Singh - Full Stack Developer & DBA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background:
+        radial-gradient(circle at top left, rgba(0,212,255,0.12), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(139,92,246,0.14), transparent 25%),
+        #020617;
+    }
+    section { scroll-margin-top: 90px; }
+    .gradient-text {
+      background: linear-gradient(135deg, #67e8f9 0%, #8b5cf6 55%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cinematic-hero {
+      position: relative;
+      overflow: hidden;
+    }
+    .cinematic-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.14), transparent 24%),
+                  radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.12), transparent 22%);
+      pointer-events: none;
+      opacity: 0.9;
+      z-index: 0;
+    }
+    .hero-glow {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 9999px;
+      filter: blur(38px);
+      opacity: 0.75;
+      animation: drift 16s ease-in-out infinite;
+      z-index: 0;
+    }
+    .hero-glow--one { left: -7rem; top: 4rem; width: 20rem; height: 20rem; background: rgba(14, 165, 233, 0.24); }
+    .hero-glow--two { right: -9rem; top: 10rem; width: 22rem; height: 22rem; background: rgba(168, 85, 247, 0.20); animation-duration: 18s; }
+    .hero-glow--three { left: 50%; top: 60%; width: 18rem; height: 18rem; transform: translateX(-50%); background: rgba(56, 189, 248, 0.18); animation-duration: 20s; }
+    @keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(10px,-18px); } }
+    .glow-effect { box-shadow: 0 0 45px rgba(34, 211, 238, 0.24); }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-10px) scale(1.01); box-shadow: 0 24px 60px rgba(8, 145, 178, 0.18); }
+    .hero-title { letter-spacing: -0.04em; }
+    .hero-subtitle { color: rgba(226, 232, 240, 0.9); }
+    .hero-pill { border-color: rgba(56, 189, 248, 0.2); background: rgba(56, 189, 248, 0.08); }
+    .stat-counter { font-size: 2.75rem; font-weight: 700; color: #67e8f9; }
+    .form-input {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(103, 232, 249, 0.24);
+      color: white;
+      padding: 12px 14px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    .form-input:focus { outline: none; border-color: #67e8f9; box-shadow: 0 0 18px rgba(34, 211, 238, 0.15); }
+    .mobile-menu {
+      position: fixed; top: 70px; left: 0; right: 0;
+      background: rgba(2, 6, 23, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+      display: none; flex-direction: column; z-index: 40;
+    }
+    .mobile-menu.active { display: flex; }
+    .section-shell {
+      border: 1px solid rgba(103, 232, 249, 0.16);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.84));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+    }
+    img, video {
+      max-width: 100%;
+      height: auto;
+    }
+    body, html {
+      min-width: 320px;
+      overflow-x: hidden;
+    }
+    a { word-break: break-word; }
+    .text-sm, .text-xs { word-break: break-word; }
+    .hero-buttons a {
+      min-width: 160px;
+    }
+    @media (max-width: 768px) {
+      body { background-position: center top; }
+      .cinematic-hero { padding-top: 2rem; padding-bottom: 2rem; }
+      .hero-title { font-size: 2.4rem; }
+      .hero-subtitle { font-size: 0.98rem; }
+      .hero-glow { display: none; }
+      .section-shell { border-radius: 1.5rem; }
+      #bg-canvas { opacity: 0.85; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2.1rem; }
+      .hero-subtitle { font-size: 0.95rem; }
+      .mobile-menu { top: 60px; }
+      .section-shell,
+      .card-hover,
+      .interactive { border-radius: 1.25rem; }
+      .form-input { padding: 10px 12px; }
+      .hero-buttons a { width: 100%; text-align: center; }
+    }
+    /* Fullscreen visual canvas (renders behind content) */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      display: block;
+      pointer-events: none;
+    }
+    /* Profile photo: professional circular frame with subtle ring, 3D tilt, and spotlight */
+    .profile-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(103,232,249,0.06), rgba(139,92,246,0.06));
+      box-shadow: 0 18px 60px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+      position: relative;
+    }
+    .profile-3d { perspective: 1200px; }
+    .profile-card {
+      transform-style: preserve-3d;
+      transition: transform 380ms cubic-bezier(.2,.9,.2,1), box-shadow 380ms ease;
+      will-change: transform;
+      border-radius: 9999px;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 20px 80px rgba(2,6,23,0.7);
+      backface-visibility: hidden;
+      position: relative;
+    }
+    /* Sculpted statue effect: layered images to simulate depth */
+    .profile-card .profile-sculpt{position:relative;width:100%;height:100%;display:block}
+    .sculpt-back, .sculpt-main{position:absolute;inset:0;border-radius:9999px;width:100%;height:100%;object-fit:cover}
+    .sculpt-back{transform:translateZ(8px) scale(0.98);filter:blur(6px) brightness(0.6) saturate(0.6);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .sculpt-main{transform:translateZ(36px);box-shadow:0 28px 80px rgba(2,6,23,0.7);}
+    .sculpt-plate{position:absolute;inset:0;border-radius:9999px;pointer-events:none;mix-blend-mode:overlay;background:radial-gradient(circle at var(--lx,40%) var(--ly,35%), rgba(255,255,255,0.06), transparent 18%)}
+    /* subtle rim-shadow to ground the statue */
+    .sculpt-shadow{position:absolute;left:50%;bottom:-6%;width:80%;height:22%;transform:translateX(-50%);border-radius:50%;filter:blur(18px);background:radial-gradient(closest-side, rgba(2,6,23,0.6), transparent 60%);opacity:0.95}
+    .profile-photo{display:none}
+    .profile-ring{
+      position:absolute;inset:-6px;pointer-events:none;border-radius:9999px;z-index:2;mix-blend-mode:screen;
+      background: conic-gradient(from 120deg, rgba(103,232,249,0.18), rgba(139,92,246,0.16), rgba(192,132,252,0.12));
+      filter: blur(8px);opacity:0.95; animation: ring-rotate 8s linear infinite;
+    }
+    @keyframes ring-rotate{to{transform:rotate(360deg)}}
+    .profile-badge{position:absolute;right:-6px;bottom:-6px;background:linear-gradient(90deg,#67e8f9,#8b5cf6);color:#021028;padding:6px 8px;border-radius:9999px;font-weight:700;font-size:12px;box-shadow:0 8px 30px rgba(139,92,246,0.14)}
+
+    /* Spotlight following cursor */
+    .spotlight{position:fixed;left:50%;top:50%;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:30;transform:translate(-50%,-50%);mix-blend-mode:screen;filter:blur(28px);background:radial-gradient(circle at 40% 35%, rgba(103,232,249,0.14) 0%, rgba(139,92,246,0.12) 25%, transparent 60%);transition:transform 0.12s linear,opacity 0.12s linear}
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce){
+      .profile-card, .profile-ring, .spotlight{animation:none;transition:none}
+    }
+    /* Make interactive elements visibly responsive to touch/press */
+    .interactive {
+      transition: transform 280ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms ease;
+      will-change: transform;
+      touch-action: manipulation;
+    }
+    /* Lightbox styles */
+    #lightbox {
+      position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+      background: rgba(2,6,23,0.72); z-index: 60; backdrop-filter: blur(6px);
+    }
+    #lightbox.active { display: flex; }
+    #lightbox .inner { position: relative; max-width: 90vw; max-height: 90vh; }
+    #lightbox img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 20px 60px rgba(2,6,23,0.6); }
+    #lightbox .close { position: absolute; right: -10px; top: -10px; background: #0b1220; color: #67e8f9; border: none; width:44px; height:44px; border-radius:50%; font-size:20px; cursor:pointer; box-shadow:0 6px 24px rgba(2,6,23,0.6); }
+  </style>
+</head>
+<body class="text-white font-sans min-h-screen">
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="spotlight" class="spotlight" aria-hidden="true"></div>
+  <header class="sticky top-0 z-50 border-b border-cyan-500/20 bg-slate-950/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10 lg:px-16">
+      <a href="#home" class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 font-bold">AP</div>
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300">Portfolio</p>
+          <h1 class="text-base font-semibold text-white">Amit Pratap Singh</h1>
+        </div>
+      </a>
+      <nav class="hidden items-center gap-8 text-sm font-medium md:flex">
+        <a href="#about" class="text-slate-300 transition hover:text-cyan-400">About</a>
+        <a href="#skills" class="text-slate-300 transition hover:text-cyan-400">Skills</a>
+        <a href="#projects" class="text-slate-300 transition hover:text-cyan-400">Projects</a>
+        <a href="#certifications" class="text-slate-300 transition hover:text-cyan-400">Certifications</a>
+        <a href="#contact" class="text-slate-300 transition hover:text-cyan-400">Contact</a>
+      </nav>
+      <div class="hidden md:flex">
+        <a href="#contact" class="rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 px-6 py-2.5 text-sm font-semibold transition hover:shadow-lg hover:shadow-cyan-500/30">Let’s Talk</a>
+      </div>
+      <button id="mobile-menu-btn" class="text-2xl text-cyan-400 md:hidden"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <nav id="mobile-menu" class="mobile-menu">
+    <a href="#about" class="border-b border-slate-800 px-6 py-4 text-slate-300 hover:bg-cyan-500/10">About</a>
+    <a href="#skills" class="border-b border-slate-800 px-6 py-4 text-slate-300 hover:bg-cyan-500/10">Skills</a>
+    <a href="#projects" class="border-b border-slate-800 px-6 py-4 text-slate-300 hover:bg-cyan-500/10">Projects</a>
+    <a href="#certifications" class="border-b border-slate-800 px-6 py-4 text-slate-300 hover:bg-cyan-500/10">Certifications</a>
+    <a href="#contact" class="px-6 py-4 text-slate-300 hover:bg-cyan-500/10">Contact</a>
+  </nav>
+
+  <main id="home">
+    <section class="cinematic-hero px-6 py-20 md:px-10 md:py-28 lg:px-16 lg:py-32">
+      <div class="hero-glow hero-glow--one"></div>
+      <div class="hero-glow hero-glow--two"></div>
+      <div class="hero-glow hero-glow--three"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300 hero-pill">
+            <span class="h-2.5 w-2.5 rounded-full bg-cyan-400"></span>
+            Available for ambitious projects and collaborations
+          </div>
+          <h2 class="mb-6 text-4xl font-black leading-tight sm:text-5xl lg:text-7xl hero-title">
+            <span class="gradient-text">Full Stack Developer</span><br />
+            & Database Administrator
+          </h2>
+          <p class="mb-8 max-w-2xl text-lg leading-8 hero-subtitle">
+            I build modern web experiences and dependable data systems with a strong focus on clarity, performance, and real-world impact.
+          </p>
+          <div class="mb-8 flex flex-wrap gap-3">
+            <span class="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-sm text-cyan-300">AI Integration</span>
+            <span class="rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1.5 text-sm text-purple-300">Cloud Basics</span>
+            <span class="rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-sm text-slate-300">Database Optimization</span>
+          </div>
+          <div class="flex flex-wrap gap-4">
+            <a href="#projects" class="rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-500 px-7 py-3.5 font-semibold transition hover:shadow-lg hover:shadow-cyan-500/30">View My Work</a>
+            <a href="#contact" class="rounded-2xl border border-cyan-500/30 px-7 py-3.5 font-semibold text-cyan-300 transition hover:bg-cyan-500/10">Contact Me</a>
+          </div>
+          <div class="mt-10 flex gap-6 text-2xl text-slate-400">
+            <a href="#" class="transition hover:text-cyan-400"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/amit-pratap-singh47" target="_blank" rel="noreferrer noopener" class="transition hover:text-cyan-400"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="transition hover:text-cyan-400"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="transition hover:text-cyan-400"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="section-shell rounded-[2rem] p-8 lg:p-10">
+            <div class="mb-6 flex items-center justify-between">
+              <div>
+                <p class="text-sm uppercase tracking-[0.3em] text-cyan-300">Profile Snapshot</p>
+                <h3 class="mt-2 text-2xl font-semibold">Amit Pratap Singh</h3>
+              </div>
+              <div class="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-sm text-cyan-300">BCA Student</div>
+            </div>
+            <div class="mb-8 rounded-[1.5rem] border border-cyan-500/20 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 p-8 text-center">
+                <div class="mx-auto mb-5 relative h-28 w-28 lg:h-32 lg:w-32 profile-3d">
+                  <div class="profile-frame h-full w-full">
+                    <div class="profile-card" role="img" aria-label="Amit Pratap Singh profile photo">
+                      <img src="assets/ChatGPT%20Image%20Aug%202%2C%202026%2C%2001_25_35%20PM.png" alt="Amit Pratap Singh" class="profile-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    </div>
+                    <div class="profile-ring" aria-hidden="true"></div>
+                    <div class="profile-badge" aria-hidden="true">BCA</div>
+                  </div>
+                  <div class="profile-fallback absolute inset-0 hidden items-center justify-center text-5xl text-cyan-300">
+                    <i class="fas fa-user-circle"></i>
+                  </div>
+                </div>
+              <p class="text-lg font-semibold text-white">Developer • Creator • Problem Solver</p>
+              <p class="mt-2 text-sm leading-7 text-slate-300">Focused on delivering polished digital products with thoughtful architecture and modern tools.</p>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-4">
+                <p class="text-cyan-300">Location</p>
+                <p class="mt-1 text-sm text-slate-300">Kanpur, Uttar Pradesh</p>
+              </div>
+              <div class="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-4">
+                <p class="text-cyan-300">Focus</p>
+                <p class="mt-1 text-sm text-slate-300">Frontend, databases, cloud basics</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-cyan-500/20 bg-slate-950/40 px-6 py-16 md:px-10 lg:px-16">
+      <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-4">
+        <div class="rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-6 text-center">
+          <div class="stat-counter">5+</div>
+          <p class="mt-2 text-slate-400">Projects completed</p>
+        </div>
+        <div class="rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-6 text-center">
+          <div class="stat-counter">8+</div>
+          <p class="mt-2 text-slate-400">Skills explored</p>
+        </div>
+        <div class="rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-6 text-center">
+          <div class="stat-counter">4</div>
+          <p class="mt-2 text-slate-400">Certifications earned</p>
+        </div>
+        <div class="rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-6 text-center">
+          <div class="stat-counter">100%</div>
+          <p class="mt-2 text-slate-400">Commitment to growth</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="px-6 py-20 md:px-10 lg:px-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.25em] text-cyan-300">About Me</p>
+            <h2 class="text-3xl font-bold text-white sm:text-4xl">Crafting thoughtful digital experiences</h2>
+          </div>
+          <p class="max-w-2xl text-slate-300">I enjoy turning ideas into polished websites and efficient systems with strong foundations, modern design, and measurable focus.</p>
+        </div>
+        <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          <div class="section-shell rounded-[2rem] p-8 lg:p-10">
+            <p class="mb-5 text-lg leading-8 text-slate-300">
+              As an aspiring Database Administrator and Full Stack Developer, I am passionate about building practical solutions that balance design, reliability, and user experience. My work spans front-end interfaces, database structure, and cloud concepts.
+            </p>
+            <p class="text-lg leading-8 text-slate-300">
+              I believe great products come from a clear understanding of the user, attention to detail, and continuous learning. That mindset helps me create systems that feel both elegant and dependable.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div class="rounded-[1.5rem] border border-cyan-500/20 bg-slate-900/70 p-6">
+              <p class="mb-2 text-cyan-300">Education</p>
+              <p class="text-slate-300">Bachelor of Computer Applications (BCA)</p>
+            </div>
+            <div class="rounded-[1.5rem] border border-cyan-500/20 bg-slate-900/70 p-6">
+              <p class="mb-2 text-cyan-300">Experience</p>
+              <p class="text-slate-300">Full Stack Development, Database Design, Cloud Basics</p>
+            </div>
+            <div class="rounded-[1.5rem] border border-cyan-500/20 bg-slate-900/70 p-6">
+              <p class="mb-2 text-cyan-300">Focus Areas</p>
+              <p class="text-slate-300">AI workflows, modern web development, data systems</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="px-6 py-20 md:px-10 lg:px-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.25em] text-cyan-300">Technical Skills</p>
+            <h2 class="text-3xl font-bold text-white sm:text-4xl">Capabilities built for modern development</h2>
+          </div>
+          <p class="max-w-2xl text-slate-300">A balanced mix of coding, design systems, databases, and cloud awareness supports the way I approach each project.</p>
+        </div>
+        <div class="grid gap-8 xl:grid-cols-2">
+          <div class="section-shell rounded-[2rem] p-8">
+            <div class="mb-8 flex items-center gap-3">
+              <i class="fas fa-code text-2xl text-cyan-400"></i>
+              <h3 class="text-2xl font-semibold">Core Technologies</h3>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <div class="mb-2 flex items-center justify-between text-sm text-slate-300"><span>Python</span><span>85%</span></div>
+                <div class="h-2 rounded-full bg-slate-800"><div class="h-2 w-[85%] rounded-full bg-gradient-to-r from-cyan-500 to-blue-500"></div></div>
+              </div>
+              <div>
+                <div class="mb-2 flex items-center justify-between text-sm text-slate-300"><span>SQL</span><span>95%</span></div>
+                <div class="h-2 rounded-full bg-slate-800"><div class="h-2 w-[95%] rounded-full bg-gradient-to-r from-cyan-500 to-blue-500"></div></div>
+              </div>
+              <div>
+                <div class="mb-2 flex items-center justify-between text-sm text-slate-300"><span>HTML/CSS</span><span>90%</span></div>
+                <div class="h-2 rounded-full bg-slate-800"><div class="h-2 w-[90%] rounded-full bg-gradient-to-r from-purple-500 to-cyan-500"></div></div>
+              </div>
+              <div>
+                <div class="mb-2 flex items-center justify-between text-sm text-slate-300"><span>JavaScript</span><span>70%</span></div>
+                <div class="h-2 rounded-full bg-slate-800"><div class="h-2 w-[70%] rounded-full bg-gradient-to-r from-cyan-500 to-purple-500"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div class="rounded-[2rem] border border-cyan-500/20 bg-slate-900/70 p-8">
+              <div class="mb-6 flex items-center gap-3">
+                <i class="fas fa-tools text-2xl text-cyan-400"></i>
+                <h3 class="text-2xl font-semibold">Tooling & Platforms</h3>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <span class="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-sm text-cyan-300">Git/GitHub</span>
+                <span class="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-sm text-cyan-300">VS Code</span>
+                <span class="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-sm text-cyan-300">AWS/GCP</span>
+                <span class="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-sm text-cyan-300">Docker</span>
+                <span class="rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1.5 text-sm text-purple-300">WordPress</span>
+                <span class="rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-sm text-slate-300">Power BI</span>
+              </div>
+            </div>
+            <div class="rounded-[2rem] border border-cyan-500/20 bg-slate-900/70 p-8">
+              <div class="mb-6 flex items-center gap-3">
+                <i class="fas fa-shield-alt text-2xl text-cyan-400"></i>
+                <h3 class="text-2xl font-semibold">Strengths</h3>
+              </div>
+              <ul class="space-y-3 text-slate-300">
+                <li class="flex gap-3"><span class="text-cyan-400">•</span>Clean, responsive interfaces</li>
+                <li class="flex gap-3"><span class="text-cyan-400">•</span>Reliable database design and querying</li>
+                <li class="flex gap-3"><span class="text-cyan-400">•</span>Thoughtful UI decisions and UX consistency</li>
+                <li class="flex gap-3"><span class="text-cyan-400">•</span>Curiosity around AI-powered workflows</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="px-6 py-20 md:px-10 lg:px-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.25em] text-cyan-300">Featured Projects</p>
+            <h2 class="text-3xl font-bold text-white sm:text-4xl">Selected work with strong execution</h2>
+          </div>
+          <p class="max-w-2xl text-slate-300">Each project reflects a focus on usability, structure, and a polished final experience.</p>
+        </div>
+        <div class="grid gap-8 md:grid-cols-2">
+          <div class="group overflow-hidden rounded-[2rem] border border-cyan-500/20 bg-slate-900/70 card-hover">
+            <div class="flex h-48 items-center justify-center bg-gradient-to-br from-cyan-500/20 to-purple-500/20">
+              <i class="fas fa-code text-6xl text-cyan-400/60"></i>
+            </div>
+            <div class="p-8">
+              <h3 class="mb-3 text-2xl font-semibold">Awwwards Frontend Clone</h3>
+              <p class="mb-5 leading-7 text-slate-400">A responsive recreation focused on visual hierarchy, movement, and premium presentation.</p>
+              <div class="mb-6 flex flex-wrap gap-2">
+                <span class="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-sm text-cyan-300">HTML/CSS</span>
+                <span class="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-sm text-cyan-300">JavaScript</span>
+              </div>
+              <a href="#" class="font-semibold text-cyan-400 transition hover:text-cyan-300">View Project →</a>
+            </div>
+          </div>
+
+          <div class="group overflow-hidden rounded-[2rem] border border-cyan-500/20 bg-slate-900/70 card-hover">
+            <div class="flex h-48 items-center justify-center bg-gradient-to-br from-cyan-500/20 to-purple-500/20">
+              <i class="fas fa-wordpress text-6xl text-cyan-400/60"></i>
+            </div>
+            <div class="p-8">
+              <h3 class="mb-3 text-2xl font-semibold">WordPress Solutions</h3>
+              <p class="mb-5 leading-7 text-slate-400">Built sites with custom themes, performance awareness, and a streamlined content experience.</p>
+              <div class="mb-6 flex flex-wrap gap-2">
+                <span class="rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1 text-sm text-purple-300">WordPress</span>
+                <span class="rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1 text-sm text-purple-300">PHP</span>
+              </div>
+              <a href="#" class="font-semibold text-cyan-400 transition hover:text-cyan-300">View Project →</a>
+            </div>
+          </div>
+
+          <div class="group overflow-hidden rounded-[2rem] border border-cyan-500/20 bg-slate-900/70 card-hover">
+            <div class="flex h-48 items-center justify-center bg-gradient-to-br from-cyan-500/20 to-purple-500/20">
+              <i class="fas fa-database text-6xl text-cyan-400/60"></i>
+            </div>
+            <div class="p-8">
+              <h3 class="mb-3 text-2xl font-semibold">Database Management Systems</h3>
+              <p class="mb-5 leading-7 text-slate-400">Focused on organizing data efficiently with advanced queries, structure, and maintainability in mind.</p>
+              <div class="mb-6 flex flex-wrap gap-2">
+                <span class="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-sm text-blue-300">SQL</span>
+                <span class="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-sm text-blue-300">MySQL</span>
+              </div>
+              <a href="#" class="font-semibold text-cyan-400 transition hover:text-cyan-300">View Project →</a>
+            </div>
+          </div>
+
+          <div class="group overflow-hidden rounded-[2rem] border border-cyan-500/20 bg-slate-900/70 card-hover">
+            <div class="flex h-48 items-center justify-center bg-gradient-to-br from-cyan-500/20 to-purple-500/20">
+              <i class="fas fa-cloud text-6xl text-cyan-400/60"></i>
+            </div>
+            <div class="p-8">
+              <h3 class="mb-3 text-2xl font-semibold">Cloud Computing Basics</h3>
+              <p class="mb-5 leading-7 text-slate-400">Explored scalable deployment concepts and service-based architecture using modern cloud tools.</p>
+              <div class="mb-6 flex flex-wrap gap-2">
+                <span class="rounded-full border border-orange-500/20 bg-orange-500/10 px-3 py-1 text-sm text-orange-300">AWS</span>
+                <span class="rounded-full border border-orange-500/20 bg-orange-500/10 px-3 py-1 text-sm text-orange-300">GCP</span>
+              </div>
+              <a href="#" class="font-semibold text-cyan-400 transition hover:text-cyan-300">View Project →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="px-6 py-20 md:px-10 lg:px-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.25em] text-cyan-300">Certifications</p>
+            <h2 class="text-3xl font-bold text-white sm:text-4xl">Learning with intention and momentum</h2>
+          </div>
+          <p class="max-w-2xl text-slate-300">A steady learning path keeps my skill set fresh and aligned with today’s digital tools.</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <a href="AWS NETWORK CONNECTIVITY.pdf" target="_blank" rel="noreferrer noopener" class="group block rounded-[1.5rem] border border-cyan-500/20 bg-slate-900/70 p-8 transition hover:-translate-y-1 hover:border-cyan-400 hover:bg-slate-900/90">
+            <div class="mb-6 flex items-center gap-3">
+              <i class="fas fa-network-wired text-2xl text-cyan-400"></i>
+              <h3 class="text-2xl font-semibold">AWS Network Connectivity</h3>
+            </div>
+            <p class="text-sm leading-7 text-slate-300">A practical credential covering AWS networking architecture and secure connectivity.</p>
+          </a>
+
+          <a href="NaukriCampus_Prompt_Master_Certificate.pdf" target="_blank" rel="noreferrer noopener" class="group block rounded-[1.5rem] border border-cyan-500/20 bg-slate-900/70 p-8 transition hover:-translate-y-1 hover:border-cyan-400 hover:bg-slate-900/90">
+            <div class="mb-6 flex items-center gap-3">
+              <i class="fas fa-robot text-2xl text-purple-400"></i>
+              <h3 class="text-2xl font-semibold">Prompt Master Certificate</h3>
+            </div>
+            <p class="text-sm leading-7 text-slate-300">Certification for prompt design and AI-driven content workflows.</p>
+            <p class="mt-4 text-xs uppercase tracking-[0.3em] text-slate-500">Certification ID: <span class="text-cyan-400">6a218eeee34d6b76d03b4bfe</span></p>
+          </a>
+
+          <a href="GIZ_DeveloPPP_ASCENT_Tech Mahindra Foundation - 7462159892AP.pdf" target="_blank" rel="noreferrer noopener" class="group block rounded-[1.5rem] border border-cyan-500/20 bg-slate-900/70 p-8 transition hover:-translate-y-1 hover:border-cyan-400 hover:bg-slate-900/90">
+            <div class="mb-6 flex items-center gap-3">
+              <i class="fas fa-handshake text-2xl text-blue-400"></i>
+              <h3 class="text-2xl font-semibold">Tech Mahindra Foundation</h3>
+            </div>
+            <p class="text-sm leading-7 text-slate-300">GIZ DeveloPPP ASCENT program certification with development and business impact focus.</p>
+            <p class="mt-4 text-xs uppercase tracking-[0.3em] text-slate-500">Certificate QR / ID added</p>
+          </a>
+
+          <a href="https://coursera.org/verify/FXSVITLFQLTY" target="_blank" rel="noreferrer noopener" class="group block rounded-[1.5rem] border border-cyan-500/20 bg-slate-900/70 p-8 transition hover:-translate-y-1 hover:border-cyan-400 hover:bg-slate-900/90">
+            <div class="mb-6 flex items-center gap-3">
+              <i class="fas fa-graduation-cap text-2xl text-orange-400"></i>
+              <h3 class="text-2xl font-semibold">Coursera Certificate</h3>
+            </div>
+            <p class="text-sm leading-7 text-slate-300">Verified Coursera certificate for practical learning and project work.</p>
+          </a>
+
+          <a href="https://www.credly.com/badges/779948ea-e2e6-4649-bd2d-3c6c7f281d1b" target="_blank" rel="noreferrer noopener" class="group block rounded-[1.5rem] border border-cyan-500/20 bg-slate-900/70 p-8 transition hover:-translate-y-1 hover:border-cyan-400 hover:bg-slate-900/90">
+            <div class="mb-6 flex items-center gap-3">
+              <i class="fas fa-database text-2xl text-green-400"></i>
+              <h3 class="text-2xl font-semibold">MongoDB Overview: Core Concepts And Architecture</h3>
+            </div>
+            <p class="text-sm leading-7 text-slate-300">Credly badge for MongoDB fundamentals and architecture understanding.</p>
+          </a>
+
+          <a href="https://www.linkedin.com/certifications/view?certificateId=f5f54eff72c173cb7d5267528d32e29f9357b0cdade5cc96b047910af549a7d3" target="_blank" rel="noreferrer noopener" class="group block rounded-[1.5rem] border border-blue-500/20 bg-slate-900/70 p-8 transition hover:-translate-y-1 hover:border-blue-400 hover:bg-slate-900/90">
+            <div class="mb-6 flex items-center gap-3">
+              <i class="fab fa-linkedin text-2xl text-blue-400"></i>
+              <h3 class="text-2xl font-semibold">Microsoft Copilot: The Art of Prompt Writing</h3>
+            </div>
+            <p class="text-sm leading-7 text-slate-300">LinkedIn Learning certificate in prompt writing and AI productivity.</p>
+            <p class="mt-4 text-xs uppercase tracking-[0.3em] text-slate-500">Certificate ID: <span class="text-cyan-400">f5f54eff72c173cb7d5267528d32e29f9357b0cdade5cc96b047910af549a7d3</span></p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="px-6 py-20 md:px-10 lg:px-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 text-center">
+          <p class="text-sm uppercase tracking-[0.25em] text-cyan-300">Contact</p>
+          <h2 class="mt-3 text-3xl font-bold text-white sm:text-4xl">Let’s build something meaningful</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg leading-8 text-slate-300">I’m always interested in new projects, thoughtful collaborations, and opportunities to create something useful.</p>
+        </div>
+        <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div class="space-y-4">
+            <a href="mailto:amitpratap112802@gmail.com" class="flex items-center gap-4 rounded-[1.5rem] border border-cyan-500/20 bg-slate-900/70 p-6 transition hover:border-cyan-500/40">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-500/15 text-cyan-400"><i class="fas fa-envelope"></i></div>
+              <div><p class="font-semibold">Email</p><p class="text-sm text-slate-400">amitpratap112802@gmail.com</p></div>
+            </a>
+            <a href="https://www.linkedin.com/in/amit-pratap-singh47" target="_blank" rel="noreferrer noopener" class="flex items-center gap-4 rounded-[1.5rem] border border-cyan-500/20 bg-slate-900/70 p-6 transition hover:border-cyan-500/40">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-500/15 text-cyan-400"><i class="fab fa-linkedin"></i></div>
+              <div><p class="font-semibold">LinkedIn</p><p class="text-sm text-slate-400">www.linkedin.com/in/amit-pratap-singh47</p></div>
+            </a>
+            <a href="#" class="flex items-center gap-4 rounded-[1.5rem] border border-cyan-500/20 bg-slate-900/70 p-6 transition hover:border-cyan-500/40">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-500/15 text-cyan-400"><i class="fab fa-github"></i></div>
+              <div><p class="font-semibold">GitHub</p><p class="text-sm text-slate-400">Explore my work</p></div>
+            </a>
+          </div>
+
+          <div class="section-shell rounded-[2rem] p-8 lg:p-10">
+            <h3 class="mb-8 text-2xl font-semibold">Send Me a Message</h3>
+            <form id="contact-form" class="space-y-5">
+              <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-300">Your Name</label>
+                <input type="text" name="name" required class="form-input w-full" placeholder="John Doe">
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-300">Email Address</label>
+                <input type="email" name="email" required class="form-input w-full" placeholder="you@example.com">
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-300">Subject</label>
+                <input type="text" name="subject" required class="form-input w-full" placeholder="Project inquiry">
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-300">Message</label>
+                <textarea name="message" required class="form-input h-32 w-full resize-none" placeholder="Tell me about your project..."></textarea>
+              </div>
+              <button type="submit" class="w-full rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 px-5 py-3 font-semibold transition hover:shadow-lg hover:shadow-cyan-500/30">Send Message</button>
+            </form>
+            <p id="form-message" class="mt-4 text-center text-sm text-slate-400"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-cyan-500/20 bg-slate-950/70 px-6 py-10 md:px-10 lg:px-16">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="text-sm text-slate-400">© 2024 Amit Pratap Singh. All rights reserved.</p>
+      </div>
+      <div class="flex gap-4 text-xl text-slate-400">
+        <a href="#" class="transition hover:text-cyan-400"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/amit-pratap-singh47" target="_blank" rel="noreferrer noopener" class="transition hover:text-cyan-400"><i class="fab fa-linkedin"></i></a>
+        <a href="#" class="transition hover:text-cyan-400"><i class="fab fa-twitter"></i></a>
+        <a href="mailto:amitpratap112802@gmail.com" class="transition hover:text-cyan-400"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+      });
+
+      document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('active');
+        });
+      });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href || href === '#') {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    const contactForm = document.getElementById('contact-form');
+    const formMessage = document.getElementById('form-message');
+
+    if (contactForm && formMessage) {
+      formMessage.textContent = '';
+
+      contactForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const submitButton = this.querySelector('button[type="submit"]');
+        const originalText = submitButton.textContent;
+
+        formMessage.textContent = 'Sending your message...';
+        formMessage.style.color = '#67e8f9';
+        submitButton.disabled = true;
+        submitButton.textContent = 'Sending...';
+
+        try {
+          const response = await fetch('https://formsubmit.co/ajax/amitpratap112802@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              name: this.elements.name.value.trim(),
+              email: this.elements.email.value.trim(),
+              subject: this.elements.subject.value.trim(),
+              message: this.elements.message.value.trim()
+            })
+          });
+
+          if (response.ok) {
+            formMessage.textContent = '✓ Your message has been sent successfully.';
+            formMessage.style.color = '#5eead4';
+            this.reset();
+          } else {
+            throw new Error('Please try again in a moment.');
+          }
+        } catch (error) {
+          formMessage.textContent = error.message || '⚠ Something went wrong. Please try again later.';
+          formMessage.style.color = '#fda4af';
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = originalText;
+        }
+      });
+    }
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('section').forEach(section => {
+      section.style.opacity = '0';
+      section.style.transform = 'translateY(20px)';
+      section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(section);
+    });
+
+    function animateCounter(element, target, duration = 2000) {
+      let current = 0;
+      const increment = target / (duration / 16);
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        element.textContent = Math.floor(current) + (element.textContent.includes('+') ? '+' : element.textContent.includes('%') ? '%' : '');
+      }, 16);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.animated) {
+          entry.target.dataset.animated = 'true';
+          document.querySelectorAll('.stat-counter').forEach(counter => {
+            const number = parseInt(counter.textContent);
+            animateCounter(counter, number);
+          });
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    });
+
+    const statsSection = document.querySelector('section:has(.stat-counter)');
+    if (statsSection) {
+      statsObserver.observe(statsSection);
+    }
+    // ----- High-res animated background with optional three.js shader (switches from 2D fallback) -----
+    (function() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext && canvas.getContext('2d');
+      let use2D = true;
+      let rafId = null;
+
+      // --- 2D fallback renderer (keeps visuals lightweight and compatible) ---
+      let DPR = Math.min(window.devicePixelRatio || 1, 2);
+      let w = 0, h = 0;
+      const particles = [];
+      const PARTICLE_COUNT = 120;
+
+      function resize2D() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(1920, window.innerWidth);
+        h = Math.max(1080, window.innerHeight);
+        canvas.width = Math.floor(w * DPR);
+        canvas.height = Math.floor(h * DPR);
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        if (ctx) ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+
+      function initParticles() {
+        particles.length = 0;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 8 + Math.random() * 40,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: (Math.random() - 0.5) * 0.6,
+            hue: 180 + Math.random() * 120,
+            alpha: 0.06 + Math.random() * 0.2
+          });
+        }
+      }
+
+      let last = performance.now();
+      function render2D(now) {
+        const dt = Math.min(40, now - last) / 1000;
+        last = now;
+        if (!ctx) return;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        const g = ctx.createLinearGradient(0,0,w,h);
+        g.addColorStop(0, 'rgba(10,12,25,0.13)');
+        g.addColorStop(1, 'rgba(2,6,23,0.6)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0,0,w,h);
+
+        for (let p of particles) {
+          p.x += p.vx * (20 * dt);
+          p.y += p.vy * (20 * dt) + Math.sin((now + p.x) * 0.0002) * 0.3;
+          if (p.x < -100) p.x = w + 100;
+          if (p.x > w + 100) p.x = -100;
+          if (p.y < -100) p.y = h + 100;
+          if (p.y > h + 100) p.y = -100;
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          grad.addColorStop(0, `hsla(${p.hue},85%,62%,${p.alpha})`);
+          grad.addColorStop(0.5, `hsla(${(p.hue+40)%360},75%,40%,${p.alpha*0.6})`);
+          grad.addColorStop(1, 'rgba(2,6,23,0)');
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+          ctx.fill();
+        }
+
+        ctx.globalCompositeOperation = 'overlay';
+        ctx.fillStyle = 'rgba(255,255,255,0.01)';
+        for (let y = (now*0.02)%8; y < h; y += 8) ctx.fillRect(0,y,w,1);
+        ctx.globalCompositeOperation = 'source-over';
+
+        rafId = requestAnimationFrame(render2D);
+      }
+
+      function start2D() {
+        resize2D();
+        initParticles();
+        last = performance.now();
+        rafId = requestAnimationFrame(render2D);
+      }
+
+      // --- Try to load three.js and swap to a shader-driven WebGL background for true 4K visuals ---
+      function loadThreeShader() {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://unpkg.com/three@0.152.2/build/three.min.js';
+          s.crossOrigin = 'anonymous';
+          s.onload = () => resolve(window.THREE);
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+
+      let threeState = null;
+      function startThree(THREE) {
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight, false);
+          const scene = new THREE.Scene();
+          const camera = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+
+          const geometry = new THREE.PlaneGeometry(2,2);
+          const uniforms = {
+            time: { value: 0 },
+            resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+          };
+
+          const material = new THREE.ShaderMaterial({
+            uniforms,
+            vertexShader: `varying vec2 vUv; void main(){vUv=uv; gl_Position=vec4(position,1.0);}`,
+            fragmentShader: `precision highp float; varying vec2 vUv; uniform float time; uniform vec2 resolution;
+              // simple layered sines for a cinematic animated field
+              void main(){
+                vec2 uv = vUv;
+                vec2 p = (uv - 0.5) * vec2(resolution.x/resolution.y, 1.0);
+                float t = time * 0.35;
+                float a = 0.0;
+                a += 0.5 * sin(3.0*p.x + t);
+                a += 0.25 * sin(6.0*p.y - t*1.2);
+                a += 0.15 * sin(9.0*(p.x + p.y) + t*0.7);
+                vec3 base = vec3(0.02, 0.04, 0.08);
+                vec3 col = base + 0.5 * vec3(0.2 + 0.6 * sin(t + 0.0), 0.25 + 0.5 * sin(t + 2.0), 0.5 + 0.5 * sin(t + 4.0));
+                col += 0.7 * vec3(0.6, 0.9, 1.0) * smoothstep(0.0, 0.6, a);
+                float vignette = smoothstep(0.8, 0.2, length(uv - 0.5));
+                col *= mix(1.0, 0.6, vignette);
+                gl_FragColor = vec4(col, 1.0);
+              }`
+          });
+
+          const mesh = new THREE.Mesh(geometry, material);
+          scene.add(mesh);
+
+          // stop 2D loop
+          if (rafId) cancelAnimationFrame(rafId);
+          use2D = false;
+
+          function onResize() {
+            renderer.setSize(window.innerWidth, window.innerHeight, false);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            uniforms.resolution.value.set(window.innerWidth, window.innerHeight);
+            uniforms.resolution.needsUpdate = true;
+          }
+
+          window.addEventListener('resize', onResize);
+
+          let t0 = performance.now();
+          function renderThree(now) {
+            uniforms.time.value = (now - t0) * 0.001;
+            renderer.render(scene, camera);
+            threeState.raf = requestAnimationFrame(renderThree);
+          }
+
+          threeState = { renderer, scene, camera, material, raf: null };
+          threeState.raf = requestAnimationFrame(renderThree);
+        } catch (e) {
+          console.warn('three.js shader failed, keeping 2D fallback', e);
+          use2D = true;
+          start2D();
+        }
+      }
+
+      // Kick off: start lightweight 2D while we try to load heavier three.js shader
+      start2D();
+      // Attempt to load three.js asynchronously; if successful, switch to shader-driven WebGL
+      loadThreeShader().then(THREE => {
+        if (THREE) startThree(THREE);
+      }).catch(() => {
+        // ignore: keep the 2D fallback
+      });
+
+      // shared resize handler (debounced)
+      window.addEventListener('resize', () => {
+        clearTimeout(window._bgResizeTimer);
+        window._bgResizeTimer = setTimeout(() => {
+          if (use2D) {
+            resize2D();
+            initParticles();
+          } else if (threeState && threeState.renderer) {
+            threeState.renderer.setSize(window.innerWidth, window.innerHeight, false);
+            threeState.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          }
+        }, 120);
+      });
+
+      // interactive element scaling on touch / hover (unchanged)
+      function bindInteractive() {
+        document.querySelectorAll('.interactive, .card-hover, a, button, .section-shell').forEach(el => {
+          el.classList.add('interactive');
+          let pressed = false;
+          function scaleTo(s) { el.style.transform = `scale(${s})`; }
+          el.addEventListener('pointerdown', () => { pressed = true; scaleTo(0.96); });
+          el.addEventListener('pointerup', () => { if (pressed) { pressed = false; scaleTo(1); } });
+          el.addEventListener('pointerleave', () => { if (pressed) { pressed = false; scaleTo(1); } });
+          el.addEventListener('mouseenter', () => { el.style.boxShadow = '0 20px 50px rgba(103,232,249,0.06)'; });
+          el.addEventListener('mouseleave', () => { el.style.boxShadow = ''; });
+          el.addEventListener('touchstart', () => { scaleTo(0.975); }, {passive:true});
+          el.addEventListener('touchend', () => { scaleTo(1); }, {passive:true});
+        });
+      }
+
+      bindInteractive();
+    })();
+    // Lightbox removed — unused certificate thumbnail not present in this project
+  </script>
+  <script>
+    (function(){
+      // 3D tilt for profile card + spotlight follow
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cardWrap = document.querySelector('.profile-3d');
+      const card = document.querySelector('.profile-card');
+      const spotlight = document.getElementById('spotlight');
+      if (!cardWrap || !card || !spotlight) return;
+
+      function onMove(e){
+        const rect = cardWrap.getBoundingClientRect();
+        const cx = rect.left + rect.width/2;
+        const cy = rect.top + rect.height/2;
+        const px = (e.clientX - cx) / (rect.width/2);
+        const py = (e.clientY - cy) / (rect.height/2);
+        const rotY = Math.max(Math.min(px * 10, 12), -12);
+        const rotX = Math.max(Math.min(-py * 10, 12), -12);
+        if (!prefersReduced) card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(6px)`;
+        // spotlight
+        spotlight.style.opacity = '1';
+        spotlight.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%) scale(1)`;
+      }
+
+      function onLeave(){
+        if (!prefersReduced) card.style.transform = `rotateX(0deg) rotateY(0deg) translateZ(0)`;
+        spotlight.style.opacity = '0';
+      }
+
+      window.addEventListener('pointermove', onMove);
+      cardWrap.addEventListener('pointerleave', onLeave);
+
+      // Touch fallback: gentle float
+      if ('ontouchstart' in window) {
+        card.style.transition = 'transform 800ms ease';
+        let t = 0;
+        setInterval(()=>{
+          t += 0.016;
+          const x = Math.sin(t*0.6)*2;
+          const y = Math.cos(t*0.4)*1.5;
+          if (!prefersReduced) card.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`;
+        }, 40);
+      }
+    })();
+  </script>
+</body>
+</html>
